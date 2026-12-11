@@ -15,7 +15,7 @@
  * says so, but the bytes stay on the device that took it.
  */
 
-const DB_NAME = "opensolids-media";
+const DB_NAME = "nutrin-media";
 const DB_VERSION = 1;
 const STORE = "photos";
 

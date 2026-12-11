@@ -14,7 +14,7 @@ export const pushOptInMsgs = {
   // parent in Safari has to install first — otherwise the button silently
   // can't work.
   iosInstallFirst: {
-    en: "📳 To get check-in notifications on iPhone, add OpenSolids to your Home Screen first (Share → Add to Home Screen), then open it from there.",
-    zh: "📳 想在 iPhone 上收到观察提醒通知，请先把 OpenSolids 添加到主屏幕（分享 → 添加到主屏幕），再从主屏幕打开。",
+    en: "📳 To get check-in notifications on iPhone, add Nutrin to your Home Screen first (Share → Add to Home Screen), then open it from there.",
+    zh: "📳 想在 iPhone 上收到观察提醒通知，请先把 Nutrin 添加到主屏幕（分享 → 添加到主屏幕），再从主屏幕打开。",
   },
 } satisfies Msgs;

@@ -27,8 +27,8 @@ export const importFlowMsgs = {
   // Backup restore
   backupTitle: { en: "Have a backup file?", zh: "有备份文件？" },
   backupDesc: {
-    en: "Restore a full OpenSolids export instead of ticking boxes.",
-    zh: "直接恢复完整的 OpenSolids 导出文件，不用逐个勾选。",
+    en: "Restore a full Nutrin export instead of ticking boxes.",
+    zh: "直接恢复完整的 Nutrin 导出文件，不用逐个勾选。",
   },
   restoreBtn: { en: "Restore from JSON", zh: "从 JSON 恢复" },
   restoreAria: { en: "Restore backup file", zh: "恢复备份文件" },

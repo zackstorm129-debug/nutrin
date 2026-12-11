@@ -6,6 +6,6 @@ import type { Msgs } from "../config";
  * fixed strings live here.
  */
 export const emergencyMsgs = {
-  call911: { en: "Call 911", zh: "拨打 911" },
-  acknowledge: { en: "I understand — continue", zh: "我明白了——继续" },
+  call911: { en: "Call 911", zh: "拨打 911", pt: "Ligue 192 (SAMU)" },
+  acknowledge: { en: "I understand — continue", zh: "我明白了——继续", pt: "Entendi — continuar" },
 } satisfies Msgs;

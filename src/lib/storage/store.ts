@@ -247,7 +247,7 @@ const memoryStorage = (() => {
   };
 })();
 
-export const STORAGE_KEY = "opensolids-v1";
+export const STORAGE_KEY = "nutrin-v1";
 /** Pre-v4 device-local sleep store (zustand persist envelope). */
 export const LEGACY_SLEEP_KEY = "os-sleep";
 

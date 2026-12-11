@@ -27,7 +27,7 @@ import { cn } from "@/lib/utils";
  * when the parent dismissed it before.
  */
 
-const DISMISS_KEY = "opensolids.install-prompt-dismissed";
+const DISMISS_KEY = "nutrin.install-prompt-dismissed";
 
 /** The Chromium-only event; not in lib.dom, so we describe the bits we use. */
 type BeforeInstallPromptEvent = Event & {

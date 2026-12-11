@@ -141,7 +141,7 @@ function icsWrap(events: string[]): string {
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//OpenSolids//Check-ins//EN",
+    "PRODID:-//Nutrin//Check-ins//EN",
     ...events,
     "END:VCALENDAR",
   ].join("\r\n");
@@ -161,7 +161,7 @@ export function icsForCheckIns(
   const stamp = calDate(now.toISOString());
   const events = dueAts.map((dueAt, i) =>
     vevent([
-      `UID:opensolids-checkin-${calDate(dueAt)}-${i}@opensolids`,
+      `UID:nutrin-checkin-${calDate(dueAt)}-${i}@nutrin`,
       `DTSTAMP:${stamp}`,
       `DTSTART:${calDate(dueAt)}`,
       `DTEND:${calDate(new Date(new Date(dueAt).getTime() + 15 * MIN).toISOString())}`,
@@ -192,7 +192,7 @@ export function icsForMaintenance(
     .map((s, i) => {
       const start = new Date(base.getTime() + i * DAY);
       return vevent([
-        `UID:opensolids-maintain-${s.allergenId}@opensolids`,
+        `UID:nutrin-maintain-${s.allergenId}@nutrin`,
         `DTSTAMP:${stamp}`,
         `DTSTART:${calDate(start.toISOString())}`,
         `DTEND:${calDate(new Date(start.getTime() + 15 * MIN).toISOString())}`,

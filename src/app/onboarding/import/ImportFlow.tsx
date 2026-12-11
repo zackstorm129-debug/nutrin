@@ -78,7 +78,7 @@ export function ImportFlow() {
         enjoyment: "neutral",
         gagging: false,
         symptoms: [],
-        notes: "Imported: tried before joining OpenSolids",
+        notes: "Imported: tried before joining Nutrin",
       });
     }
     for (const [allergenId, status] of Object.entries(allergenStatuses)) {

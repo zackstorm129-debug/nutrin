@@ -21,7 +21,7 @@ const bodySchema = z.object({
   page: z.string().max(200).optional(),
 });
 
-const FEEDBACK_EMAIL = process.env.FEEDBACK_EMAIL ?? "hello@opensolids.org";
+const FEEDBACK_EMAIL = process.env.FEEDBACK_EMAIL ?? "ola@nutrin.app";
 
 const CATEGORY_LABEL: Record<string, string> = {
   general: "general",

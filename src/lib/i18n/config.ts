@@ -7,14 +7,14 @@
  * client components via `useLocale()` (src/lib/i18n/LocaleProvider.tsx).
  *
  * UI strings live in per-surface message modules (src/lib/i18n/messages/*)
- * as `{ en, zh }` records; content prose is localized through the overlay
+ * as `{ en, zh, pt }` records; content prose is localized through the overlay
  * system in src/lib/l10n.ts.
  */
 
-export const LOCALES = ["en", "zh"] as const;
+export const LOCALES = ["pt", "en", "zh"] as const;
 export type Locale = (typeof LOCALES)[number];
 
-export const DEFAULT_LOCALE: Locale = "en";
+export const DEFAULT_LOCALE: Locale = "pt";
 export const LOCALE_COOKIE = "lang";
 /** ~1 year; refreshed on every toggle. */
 export const LOCALE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
@@ -24,7 +24,7 @@ export function isLocale(value: unknown): value is Locale {
 }
 
 /** One translatable string. */
-export type Msg = { en: string; zh: string };
+export type Msg = { en: string; zh: string; pt: string };
 
 /** A per-surface message module: flat map of ids → translations. */
 export type Msgs = Record<string, Msg>;
@@ -42,13 +42,15 @@ export function pick<T extends Msgs>(msgs: T, locale: Locale): { [K in keyof T]:
 }
 
 /**
- * Join names into one phrase: "egg, toast and pear" in English, and the
- * Chinese list separator plus 和 in Chinese.
+ * Join names into one phrase: "egg, toast and pear" in English, "ovo, torrada
+ * e pera" in Portuguese, and the Chinese list separator plus 和 in Chinese.
  */
 export function joinList(items: string[], locale: Locale): string {
   if (items.length <= 1) return items[0] ?? "";
-  const head = items.slice(0, -1).join(locale === "en" ? ", " : "、");
-  return head + (locale === "en" ? " and " : "和") + items[items.length - 1];
+  const sep = locale === "zh" ? "、" : ", ";
+  const head = items.slice(0, -1).join(sep);
+  const conjunction = locale === "zh" ? "和" : locale === "pt" ? " e " : " and ";
+  return head + conjunction + items[items.length - 1];
 }
 
 /** Tiny `{name}` interpolation for count/name placeholders. */

@@ -1,8 +1,11 @@
 "use client";
 
 import type { TriageResult } from "@/lib/triage";
-import { useMsgs } from "@/lib/i18n/LocaleProvider";
+import { useLocale, useMsgs } from "@/lib/i18n/LocaleProvider";
 import { emergencyMsgs } from "@/lib/i18n/messages/emergency";
+
+/** Brazil's SAMU line has no "tel:" country default, so it's keyed by locale. */
+const EMERGENCY_TEL: Record<string, string> = { pt: "192", en: "911", zh: "911" };
 
 /**
  * Full-screen emergency interrupt (ROADMAP §2.2, §8.4). Deliberately not a
@@ -16,6 +19,8 @@ export function EmergencyDialog({
   onAcknowledge: () => void;
 }) {
   const t = useMsgs(emergencyMsgs);
+  const locale = useLocale();
+  const tel = EMERGENCY_TEL[locale] ?? "911";
   return (
     <div
       role="alertdialog"
@@ -29,7 +34,7 @@ export function EmergencyDialog({
           <li key={a}>• {a}</li>
         ))}
       </ul>
-      <a href="tel:911" className="rounded-xl bg-white px-8 py-4 text-2xl font-bold text-red-700">
+      <a href={`tel:${tel}`} className="rounded-xl bg-white px-8 py-4 text-2xl font-bold text-red-700">
         {t.call911}
       </a>
       <button

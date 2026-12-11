@@ -12,14 +12,14 @@ export const aboutMsgs = {
     zh: "来源、方法论与隐私",
   },
   metaDescription: {
-    en: "Where every OpenSolids recommendation comes from: the primary sources, the methodology behind textures and allergen schedules, and the local-first privacy model.",
-    zh: "OpenSolids 每条建议的依据：一手来源、质地与过敏原引入方案背后的方法论，以及本地优先的隐私模型。",
+    en: "Where every Nutrin recommendation comes from: the primary sources, the methodology behind textures and allergen schedules, and the local-first privacy model.",
+    zh: "Nutrin 每条建议的依据：一手来源、质地与过敏原引入方案背后的方法论，以及本地优先的隐私模型。",
   },
-  title: { en: "About OpenSolids", zh: "关于 OpenSolids" },
+  title: { en: "About Nutrin", zh: "关于 Nutrin" },
   whatTitle: { en: "What this is", zh: "这是什么" },
   what1: {
-    en: "OpenSolids is a free, open guide for starting a baby on solid foods. The research behind safe solids introduction — when to start, how to cut food safely, how and when to introduce allergens — is public and freely available. This app organizes it into something practical: an exact safe texture for every food at every age, a daily plan that adapts to your logs, and clear playbooks for allergic reactions.",
-    zh: "OpenSolids 是一份免费、开放的宝宝辅食添加指南。什么时候开始、食物怎么切才安全、过敏原什么时候引入又怎么引入，这些研究都是公开的，免费就能查到。这个应用把这些研究整理成真正可上手的工具：每种食物在每个月龄都有精确的安全质地，每天的计划会根据你的记录自动调整，过敏反应也有清晰的应对方案。",
+    en: "Nutrin is a free, open guide for starting a baby on solid foods. The research behind safe solids introduction — when to start, how to cut food safely, how and when to introduce allergens — is public and freely available. This app organizes it into something practical: an exact safe texture for every food at every age, a daily plan that adapts to your logs, and clear playbooks for allergic reactions.",
+    zh: "Nutrin 是一份免费、开放的宝宝辅食添加指南。什么时候开始、食物怎么切才安全、过敏原什么时候引入又怎么引入，这些研究都是公开的，免费就能查到。这个应用把这些研究整理成真正可上手的工具：每种食物在每个月龄都有精确的安全质地，每天的计划会根据你的记录自动调整，过敏反应也有清晰的应对方案。",
   },
   what2: {
     en: "It is educational guidance, not medical advice. Your pediatrician knows your baby; when the app and your clinician disagree, the clinician wins, every time.",
@@ -68,7 +68,7 @@ export const aboutMsgs = {
   contactEmergencyLink: { en: "Emergency guide", zh: "安全指南" },
   nameTitle: { en: "Name & trademarks", zh: "名称与商标" },
   nameBody: {
-    en: "\"OpenSolids\" is a working name. This project is not affiliated with, endorsed by, or connected to any commercial infant-feeding program or brand.",
-    zh: "“OpenSolids”是暂用名。我们和任何商业婴儿喂养项目或品牌都没有隶属、背书或关联关系。",
+    en: "\"Nutrin\" is a working name. This project is not affiliated with, endorsed by, or connected to any commercial infant-feeding program or brand.",
+    zh: "“Nutrin”是暂用名。我们和任何商业婴儿喂养项目或品牌都没有隶属、背书或关联关系。",
   },
 } satisfies Msgs;

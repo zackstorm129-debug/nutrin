@@ -49,7 +49,7 @@ export default function OgImage() {
           <div style={{ display: "flex", color: "#8A9890" }}>·</div>
           <div style={{ display: "flex" }}>free · no ads · open source</div>
           <div style={{ display: "flex", color: "#8A9890" }}>·</div>
-          <div style={{ display: "flex" }}>opensolids.org</div>
+          <div style={{ display: "flex" }}>nutrin.app</div>
         </div>
       </div>
     ),

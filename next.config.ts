@@ -19,8 +19,8 @@ const nextConfig: NextConfig = {
         // Railway serves both apex and www, but the apex is canonical: auth
         // cookies, the OAuth callback, and every indexed URL live on one origin.
         source: "/:path*",
-        has: [{ type: "host", value: "www.opensolids.org" }],
-        destination: "https://opensolids.org/:path*",
+        has: [{ type: "host", value: "www.nutrin.app" }],
+        destination: "https://nutrin.app/:path*",
         permanent: true,
       },
     ];
