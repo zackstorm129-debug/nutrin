@@ -16,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/safety`, priority: 0.8 },
     { url: `${BASE}/allergens`, priority: 0.8 },
     { url: `${BASE}/about`, priority: 0.5 },
+    { url: `${BASE}/pricing`, priority: 0.7 },
+    { url: `${BASE}/about-us`, priority: 0.5 },
     ...allFoods.map((f) => ({ url: `${BASE}/foods/${f.slug}`, priority: 0.7 })),
     ...allRecipes.map((r) => ({ url: `${BASE}/recipes/${r.slug}`, priority: 0.7 })),
     ...allFamilyRecipes.map((r) => ({ url: `${BASE}/recipes/family/${r.slug}`, priority: 0.7 })),

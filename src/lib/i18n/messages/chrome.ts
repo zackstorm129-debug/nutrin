@@ -20,6 +20,8 @@ export const chromeMsgs = {
   navHistory: { en: "History", zh: "历史", pt: "Histórico" },
   navInsights: { en: "Insights", zh: "洞察", pt: "Insights" },
   navGallery: { en: "Food gallery", zh: "食物图鉴", pt: "Galeria de alimentos" },
+  navPricing: { en: "Pricing", zh: "价格", pt: "Preço" },
+  navAboutUs: { en: "About us", zh: "关于我们", pt: "Sobre nós" },
   navSafety: { en: "Safety", zh: "安全", pt: "Segurança" },
   navEmergency: { en: "Emergency", zh: "紧急", pt: "Emergência" },
   navLog: { en: "+ Log", zh: "+ 记录", pt: "+ Registrar" },
@@ -84,5 +86,7 @@ export const chromeMsgs = {
     pt: "Engasgo vs. sufocamento e emergências",
   },
   footerAccount: { en: "Account & sync", zh: "账户与同步", pt: "Conta e sincronização" },
+  footerPricing: { en: "Pricing", zh: "价格", pt: "Preço" },
+  footerAboutUs: { en: "About us", zh: "关于我们", pt: "Sobre nós" },
   footerContact: { en: "Contact us", zh: "联系我们", pt: "Fale conosco" },
 } satisfies Msgs;

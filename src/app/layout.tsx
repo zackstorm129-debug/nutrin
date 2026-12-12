@@ -87,6 +87,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 {t.footerAccount}
               </Link>{" "}
               ·{" "}
+              <Link href="/pricing" className="underline underline-offset-2">
+                {t.footerPricing}
+              </Link>{" "}
+              ·{" "}
+              <Link href="/about-us" className="underline underline-offset-2">
+                {t.footerAboutUs}
+              </Link>{" "}
+              ·{" "}
               <a href={`mailto:${SUPPORT_EMAIL}`} className="underline underline-offset-2">
                 {t.footerContact}
               </a>{" "}

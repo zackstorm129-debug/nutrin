@@ -73,6 +73,8 @@ const moreLinks = (t: NavMsgs) => [
   { href: "/insights", label: t.navInsights },
   { href: "/gallery", label: t.navGallery },
   { href: "/safety", label: t.navSafety },
+  { href: "/pricing", label: t.navPricing },
+  { href: "/about-us", label: t.navAboutUs },
 ];
 
 /** Auxiliary shelf: nice-to-haves that are not part of the feeding loop. */
