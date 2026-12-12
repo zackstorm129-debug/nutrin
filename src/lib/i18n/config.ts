@@ -29,9 +29,18 @@ export type Msg = { en: string; zh: string; pt: string };
 /** A per-surface message module: flat map of ids → translations. */
 export type Msgs = Record<string, Msg>;
 
-/** Resolve a single message. */
-export function msg(m: Msg, locale: Locale): string {
-  return m[locale];
+/**
+ * A message that may not (yet) have every locale — some large content
+ * corpora (e.g. the BabySparks activity library) are only translated to
+ * `en`/`zh` so far. `msg()` falls back to `en` rather than ever returning
+ * `undefined`, so an untranslated entry shows in English instead of
+ * crashing the page under a locale it hasn't been translated to yet.
+ */
+type LooseMsg = { en: string; zh?: string; pt?: string };
+
+/** Resolve a single message, falling back to `en` if this locale is missing. */
+export function msg(m: Msg | LooseMsg, locale: Locale): string {
+  return (m as Partial<Record<Locale, string>>)[locale] ?? m.en;
 }
 
 /** Resolve a whole message module to plain strings for one locale. */

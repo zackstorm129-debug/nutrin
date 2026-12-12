@@ -31,6 +31,22 @@ type Filter =
 
 const CATEGORY_IDS = Object.keys(CATEGORY_MSGS) as FoodCategory[];
 
+/**
+ * A light background tint per food category, so the grid reads at a glance
+ * even without real photos — the same "color-by-type" scanning shortcut
+ * competitor BLW apps lean on.
+ */
+const CATEGORY_TINT: Record<FoodCategory, string> = {
+  vegetable: "bg-[#E6F0E9]",
+  fruit: "bg-[#FBE9D9]",
+  protein: "bg-[#F3DEDA]",
+  grain: "bg-[#F4ECD9]",
+  dairy: "bg-[#E3EDF5]",
+  legume: "bg-[#EDE6D9]",
+  "herb-spice": "bg-[#EAF0DE]",
+  "fat-other": "bg-[#F2E9D8]",
+};
+
 /** A food belongs to a band once its age gate has opened by the band's end. */
 const BAND_CAP: Record<AgeBand, number> = { "6-8m": 8, "9-12m": 12, "12-24m": 24 };
 const BAND_IDS: AgeBand[] = ["6-8m", "9-12m", "12-24m"];
@@ -217,7 +233,10 @@ export function FoodBrowser({ foods }: { foods: SlimFood[] }) {
               href={`/foods/${f.slug}`}
               className="flex h-full flex-col gap-3 rounded-2xl border bg-card p-4 transition-colors hover:border-primary"
             >
-              <div aria-hidden="true" className="flex h-24 items-center justify-center rounded-lg bg-muted">
+              <div
+                aria-hidden="true"
+                className={cn("flex h-24 items-center justify-center rounded-lg", CATEGORY_TINT[f.category])}
+              >
                 {isDiagramVariant(f.cutDiagram) ? (
                   <CutDiagram
                     variant={f.cutDiagram}

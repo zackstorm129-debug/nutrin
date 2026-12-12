@@ -75,6 +75,7 @@ function shiftDays(from: string, n: number): string {
 const WEEKDAYS: Record<Locale, string[]> = {
   en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
   zh: ["周日", "周一", "周二", "周三", "周四", "周五", "周六"],
+  pt: ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"],
 };
 const MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 

@@ -27,11 +27,11 @@ export const CHECKIN_PRESETS: { id: CheckInPreset; label: string; defaultOn?: bo
  * The `en` values mirror CHECKIN_PRESETS exactly.
  */
 const CHECKIN_PRESET_LABEL_MSGS: Record<CheckInPreset, Msg> = {
-  "15m": { en: "15 min", zh: "15 分钟" },
-  "1h": { en: "1 hour", zh: "1 小时" },
-  "2h": { en: "2 hours", zh: "2 小时" },
-  "2d": { en: "2 days", zh: "2 天" },
-  "1w": { en: "1 week", zh: "1 周" },
+  "15m": { en: "15 min", zh: "15 分钟", pt: "15 min" },
+  "1h": { en: "1 hour", zh: "1 小时", pt: "1 hora" },
+  "2h": { en: "2 hours", zh: "2 小时", pt: "2 horas" },
+  "2d": { en: "2 days", zh: "2 天", pt: "2 dias" },
+  "1w": { en: "1 week", zh: "1 周", pt: "1 semana" },
 };
 
 export function checkinPresetLabel(presetId: CheckInPreset, locale: Locale = "en"): string {
@@ -77,23 +77,28 @@ const CAL_MSGS = {
   checkinTitle: {
     en: "Check {nickname} for a reaction — {foodName}",
     zh: "查看{nickname}有没有反应——{foodName}",
+    pt: "Observe {nickname} pra ver se há reação — {foodName}",
   },
   checkinDetails: {
     en: "Watch for: {signs}.\n\nLog what you see: {appUrl}/today\n\nIf there is trouble breathing, tongue/lip swelling, widespread hives with vomiting, or the baby is pale/floppy — call 911.",
     zh: "注意观察：{signs}。\n\n把看到的情况记录下来：{appUrl}/today\n\n如果出现呼吸困难、舌头或嘴唇肿胀、大面积荨麻疹伴呕吐，或宝宝面色苍白、软弱无力——立即拨打 911。",
+    pt: "Observe: {signs}.\n\nRegistre o que você vir: {appUrl}/today\n\nSe houver dificuldade pra respirar, inchaço na língua/lábios, urticária generalizada com vômito, ou o bebê estiver pálido/mole — ligue 192 (SAMU).",
   },
   checkinIcsDescription: {
     en: "Watch for: {signs}. Severe signs (trouble breathing, tongue/lip swelling, widespread hives with vomiting, pale/floppy) = call 911.",
     zh: "注意观察：{signs}。若出现严重信号（呼吸困难、舌头或嘴唇肿胀、大面积荨麻疹伴呕吐、面色苍白或软弱无力），请立即拨打 911。",
+    pt: "Observe: {signs}. Sinais graves (dificuldade pra respirar, inchaço na língua/lábios, urticária generalizada com vômito, pálido/mole) = ligue 192 (SAMU).",
   },
-  checkinAlarm: { en: "Reaction check-in", zh: "反应观察提醒" },
+  checkinAlarm: { en: "Reaction check-in", zh: "反应观察提醒", pt: "Observação de reação" },
   maintainSummary: {
     en: "Serve {allergen} this week — keeping it in rotation maintains tolerance",
     zh: "本周给宝宝吃点{allergen}——持续保持在轮换中有助于维持耐受",
+    pt: "Sirva {allergen} esta semana — manter na rotação preserva a tolerância",
   },
   maintainDescription: {
     en: "Aim for about twice a week. Any thin-spread, mixed-in, or family-meal form counts.",
     zh: "目标是每周大约两次。薄涂、拌进辅食或随家庭餐一起吃，任何形式都算。",
+    pt: "Mire em cerca de duas vezes por semana. Qualquer forma — fina camada, misturado, ou na refeição da família — conta.",
   },
 } satisfies Record<string, Msg>;
 

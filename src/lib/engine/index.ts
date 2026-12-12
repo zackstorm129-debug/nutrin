@@ -325,6 +325,7 @@ export function riskTier(baby: BabyProfile): "high" | "moderate" | "low" {
 // what the tests match); zh swaps in the localized labels instead.
 
 const zhAllergen = (id: AllergenId) => allergenLabel(id, "zh");
+const ptAllergen = (id: AllergenId) => allergenLabel(id, "pt");
 
 const TEXTURE_STAGE_ZH: Record<TextureStage, { label: string; typicalAge: string }> = {
   S1: { label: "细滑泥糊 + 易抓握的软条", typicalAge: "约6–7个月" },
@@ -332,19 +333,28 @@ const TEXTURE_STAGE_ZH: Record<TextureStage, { label: string; typicalAge: string
   S3: { label: "切碎的软质家常饭菜", typicalAge: "约10–12个月" },
   S4: { label: "安全切分的家庭餐", typicalAge: "12个月以上" },
 };
+const TEXTURE_STAGE_PT: Record<TextureStage, { label: string; typicalAge: string }> = {
+  S1: { label: "purê liso + tiras macias fáceis de pegar", typicalAge: "≈6–7 meses" },
+  S2: { label: "purê com pedacinhos + pedaços macios do tamanho de uma mordida", typicalAge: "≈8–9 meses" },
+  S3: { label: "comida da família picada e macia", typicalAge: "≈10–12 meses" },
+  S4: { label: "refeições da família cortadas com segurança", typicalAge: "12 meses +" },
+};
 
 const COPY = {
   gateUnderFour: {
     en: "Most babies are ready around 6 months (corrected age), and even pediatrician-guided programs wait until at least 4 months. It's early yet — watch for the readiness signs.",
     zh: "大多数宝宝在 6 个月左右（按矫正月龄）才准备好吃辅食，即使是儿科医生指导的方案也至少要等到 4 个月。现在还早——先留意宝宝的准备信号吧。",
+    pt: "A maioria dos bebês está pronta por volta dos 6 meses (idade corrigida), e até programas guiados por pediatra esperam pelo menos até os 4 meses. Ainda é cedo — observe os sinais de prontidão.",
   },
   gateFourToSix: {
     en: "Between 4 and 6 months, start solids only if your pediatrician specifically advised it — if they have, tell us below and you can start today.",
     zh: "4–6 个月之间，只有在儿科医生明确建议的情况下才开始添加辅食——如果医生已经建议了，请在下方告诉我们，今天就可以开始。",
+    pt: "Entre 4 e 6 meses, comece os sólidos só se seu pediatra orientou especificamente — se orientou, nos diga abaixo e você pode começar hoje.",
   },
   gateConfirmSigns: {
     en: "Confirm the readiness signs first: sits with minimal support, steady head control, brings objects to the mouth, shows interest in food, and the tongue-thrust reflex has faded.",
     zh: "请先确认宝宝的准备信号：几乎不用支撑就能坐稳、头部控制稳定、会把东西送到嘴边、对食物表现出兴趣，而且挺舌反射已经消退。",
+    pt: "Confirme primeiro os sinais de prontidão: senta com pouco apoio, controle firme da cabeça, leva objetos à boca, mostra interesse por comida, e o reflexo de protrusão da língua já diminuiu.",
   },
   warnEarlyStart: (beforeSix: boolean): Msg => ({
     en:
@@ -356,102 +366,130 @@ const COPY = {
         ? "你们是在儿科医生的指导下，不满 6 个月就开始添加辅食的。"
         : "你们是在儿科医生的指导下开始添加辅食的。") +
       "请坚持使用细腻稀薄的质地（每个食物页面的第一个制作方式），一切以医生的建议为准，优先于这里的任何推荐。",
+    pt:
+      "Você está começando com orientação do pediatra" +
+      (beforeSix ? " antes dos 6 meses" : "") +
+      ". Mantenha texturas lisas e ralas (a primeira opção de preparo em cada página de alimento) e deixe a orientação dele valer mais do que qualquer coisa sugerida aqui.",
   }),
   exclTooYoung: (minMonths: number): Msg => ({
     en: `Not before ${minMonths} months (corrected age).`,
     zh: `未满 ${minMonths} 个月（矫正月龄）不建议尝试。`,
+    pt: `Não antes de ${minMonths} meses (idade corrigida).`,
   }),
   exclAllergenPaused: (id: AllergenId): Msg => ({
     en: `Paused: the ${id} group is on hold after a logged reaction or per medical advice.`,
     zh: `已暂停：${zhAllergen(id)}类食物因记录到反应或遵医嘱而暂缓。`,
+    pt: `Pausado: o grupo ${ptAllergen(id)} está em espera após uma reação registrada ou por orientação médica.`,
   }),
   exclDoctorAvoid: {
     en: "On your doctor-avoid list.",
     zh: "在儿科医生建议回避的清单上。",
+    pt: "Na sua lista de evitar por orientação médica.",
   },
   exclFoodHold: {
     en: "On hold: symptoms were logged with this food — check with your pediatrician.",
     zh: "暂缓中：这种食物曾记录到症状——请咨询儿科医生。",
+    pt: "Em espera: sintomas foram registrados com este alimento — consulte seu pediatra.",
   },
   warnFoodHold: (name: string): Msg => ({
     en: `${name} is on hold after logged symptoms. Discuss with your pediatrician before re-offering.`,
     zh: `${name}因记录到症状而暂缓。再次提供前，请先与儿科医生讨论。`,
+    pt: `${name} está em espera após sintomas registrados. Converse com seu pediatra antes de oferecer de novo.`,
   }),
   warnAvoidPerDoctor: (id: AllergenId): Msg => ({
     en: `The ${id} group is excluded (known allergy / medical advice).`,
     zh: `${zhAllergen(id)}类食物已排除（已知过敏/遵医嘱）。`,
+    pt: `O grupo ${ptAllergen(id)} está excluído (alergia conhecida / orientação médica).`,
   }),
   warnReactionPaused: (id: AllergenId): Msg => ({
     en: `The ${id} group is paused after a logged reaction. See the reaction playbook, and clear it only after talking to your pediatrician.`,
     zh: `${zhAllergen(id)}类食物在记录到反应后已暂停。请查看反应应对手册，并且只有与儿科医生沟通之后才能解除暂停。`,
+    pt: `O grupo ${ptAllergen(id)} está pausado após uma reação registrada. Veja o protocolo de reação, e só libere depois de falar com seu pediatra.`,
   }),
   peanutGateReason: {
     en: "Severe eczema or an existing food allergy puts your baby in the higher-risk group for peanut allergy. Talk to your pediatrician or allergist before introducing peanut — they may recommend testing or a supervised first exposure, ideally around 4–6 months. Once they clear you, confirm it in the allergen tracker.",
     zh: "重度湿疹或已有食物过敏，意味着宝宝属于花生过敏的较高风险人群。引入花生前，请先咨询儿科医生或过敏专科医生——他们可能会建议先做检测，或在医生监护下首次尝试，最好在 4–6 个月左右。医生许可后，请在过敏原追踪中确认。",
+    pt: "Eczema grave ou uma alergia alimentar já existente coloca seu bebê no grupo de maior risco pra alergia a amendoim. Converse com o pediatra ou alergista antes de introduzir o amendoim — eles podem recomendar um teste ou uma primeira exposição supervisionada, idealmente entre 4–6 meses. Depois da liberação, confirme no rastreador de alérgenos.",
   },
   peanutGateGuidance: {
     en: "Talk to your pediatrician first, then confirm clearance in the tracker.",
     zh: "请先咨询儿科医生，再到追踪页确认已获许可。",
+    pt: "Converse com o pediatra primeiro, depois confirme a liberação no rastreador.",
   },
   allergenGuidance: {
     en: "Serve early in the day so you can watch for a reaction for the next 2 hours, alongside familiar foods — never with another brand-new food.",
     zh: "请在一天较早的时候提供，方便在接下来的 2 小时里观察有无反应。搭配熟悉的食物一起吃——绝不要和另一种全新食物同时尝试。",
+    pt: "Sirva no início do dia pra poder observar reação pelas próximas 2 horas, junto com alimentos já conhecidos — nunca junto com outro alimento totalmente novo.",
   },
   gateNeedSmoothDays: (days: number, id: AllergenId): Msg => ({
     en: `Get ${days} smooth days of solids in first, then start ${id}.`,
     zh: `先顺利吃满 ${days} 天辅食，再开始尝试${zhAllergen(id)}。`,
+    pt: `Complete ${days} dias tranquilos de sólidos primeiro, depois comece ${ptAllergen(id)}.`,
   }),
   gateResolveReaction: {
     en: "Resolve the paused reaction before starting a new allergen.",
     zh: "请先处理已暂停的反应，再开始新的过敏原。",
+    pt: "Resolva a reação pausada antes de começar um novo alérgeno.",
   },
   gateCooldown: (days: number, id: AllergenId): Msg => ({
     en: `Wait ${days} more day(s) after the last new allergen before starting ${id}.`,
     zh: `距离上一种新过敏原还需再等 ${days} 天，之后再开始尝试${zhAllergen(id)}。`,
+    pt: `Espere mais ${days} dia(s) depois do último alérgeno novo antes de começar ${ptAllergen(id)}.`,
   }),
   maintUrgent: (id: AllergenId, days: number): Msg => ({
     en: `It's been ${days} days since ${id}. Consistent ongoing exposure (about twice a week) is what maintains tolerance — get it back in the rotation soon.`,
     zh: `距离上次吃${zhAllergen(id)}已经 ${days} 天了。持续规律地接触（大约每周两次）才能维持耐受——尽快让它回到日常轮换中吧。`,
+    pt: `Já se passaram ${days} dias desde ${ptAllergen(id)}. A exposição contínua e consistente (cerca de duas vezes por semana) é o que mantém a tolerância — volte a incluir na rotação logo.`,
   }),
   warnMaintLapse: (id: AllergenId, days: number): Msg => ({
     en: `${id} hasn't been served in ${days} days — long gaps can undo the benefit of early introduction.`,
     zh: `${zhAllergen(id)}已经 ${days} 天没有提供了——间隔太久可能会抵消早期引入的益处。`,
+    pt: `${ptAllergen(id)} não é servido há ${days} dias — intervalos longos podem desfazer o benefício da introdução precoce.`,
   }),
   maintNudge: (id: AllergenId, days: number): Msg => ({
     en: `Keep ${id} in the rotation — aim for about twice a week (last served ${days} days ago).`,
     zh: `让${zhAllergen(id)}保持在日常轮换中——目标是大约每周两次（上次提供是 ${days} 天前）。`,
+    pt: `Mantenha ${ptAllergen(id)} na rotação — mire em cerca de duas vezes por semana (servido pela última vez há ${days} dias).`,
   }),
   retryReason: (attempts: number, pairing: string | undefined): Msg => ({
     en: `Refused ${attempts} time(s) so far — normal! Try a different prep or pair it with ${pairing ?? "a favorite"}. It can take 8–15 tries.`,
     zh: `到目前为止已拒绝 ${attempts} 次——很正常！试试换一种做法，或和${pairing ?? "宝宝爱吃的食物"}搭配。接受一种新食物可能需要 8–15 次尝试。`,
+    pt: `Recusou ${attempts} vez(es) até agora — normal! Tente um preparo diferente ou combine com ${pairing ?? "um favorito"}. Pode levar de 8 a 15 tentativas.`,
   }),
   reasonGoodFit: (band: AgeBand): Msg => ({
     en: `A good fit for ${band} right now.`,
     zh: `现在正适合${bandLabel(band, "zh")}这个阶段。`,
+    pt: `Uma boa opção pra fase ${bandLabel(band, "pt")} agora.`,
   }),
   reasonVariety: (category: FoodCategory): Msg => ({
     en: `Nothing from the ${category} group this week — variety builds acceptance.`,
     zh: `这周还没吃过${categoryLabel(category, "zh")}类——多样化有助于宝宝接受新食物。`,
+    pt: `Nada do grupo ${categoryLabel(category, "pt")} esta semana — variedade ajuda na aceitação.`,
   }),
   reasonAllergen: (id: AllergenId): Msg => ({
     en: `Time to introduce ${id}: serve early in the day and watch for 2 hours.`,
     zh: `该引入${zhAllergen(id)}了：请在一天较早时提供，并观察 2 小时。`,
+    pt: `Hora de introduzir ${ptAllergen(id)}: sirva no início do dia e observe por 2 horas.`,
   }),
   reasonIron: {
     en: "Iron stores dip around 6 months — iron-rich foods are the priority.",
     zh: "宝宝的铁储备在 6 个月左右开始下降——富含铁的食物是当前的重点。",
+    pt: "As reservas de ferro caem por volta dos 6 meses — alimentos ricos em ferro são prioridade.",
   },
   reasonPlanned: {
     en: "On your plan for this week.",
     zh: "在本周的计划里。",
+    pt: "No seu plano desta semana.",
   },
   reasonPinned: (attempts: number, name: string): Msg => ({
     en: `Offered ${attempts} time(s) — keep ${name.toLowerCase()} going for 2–3 days while you watch, before adding the next new food.`,
     zh: `已提供 ${attempts} 次——继续让宝宝吃${name}并观察 2–3 天，再添加下一种新食物。`,
+    pt: `Oferecido ${attempts} vez(es) — continue com ${name.toLowerCase()} por 2–3 dias observando, antes de adicionar o próximo alimento novo.`,
   }),
   textureNudge: (count: number, next: (typeof TEXTURE_STAGES)[number]): Msg => ({
     en: `Ready for the next texture? The last ${count} logs show confident eating. Consider moving to ${next.id}: ${next.label.toLowerCase()} (${next.typicalAge}). You confirm the switch — the app never auto-advances.`,
     zh: `准备好进入下一个质地阶段了吗？最近 ${count} 条记录显示宝宝吃得很有信心。可以考虑进入${next.id}：${TEXTURE_STAGE_ZH[next.id].label}（${TEXTURE_STAGE_ZH[next.id].typicalAge}）。是否切换由你来确认——应用绝不会自动升级。`,
+    pt: `Pronto pra próxima textura? Os últimos ${count} registros mostram que o bebê está comendo com confiança. Considere avançar pra ${next.id}: ${TEXTURE_STAGE_PT[next.id].label} (${TEXTURE_STAGE_PT[next.id].typicalAge}). Você confirma a mudança — o app nunca avança sozinho.`,
   }),
 };
 

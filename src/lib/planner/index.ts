@@ -351,26 +351,32 @@ const WARNING_MSGS: Record<PlanWarning["kind"], Msg> = {
   "known-allergy": {
     en: "{name} carries {allergen}, which is on the confirmed-allergy list — remove it from the plan.",
     zh: "{name}含有{allergen}，这组过敏原在已确认过敏清单上——请把{name}从计划中移除。",
+    pt: "{name} contém {allergen}, que está na lista de alergia confirmada — remova do plano.",
   },
   "doctor-avoid": {
     en: "{name} is on your doctor-avoid list.",
     zh: "{name}在医生建议回避的清单上。",
+    pt: "{name} está na sua lista de evitar por orientação médica.",
   },
   "min-age": {
     en: "{name} is a {months}-month-plus food — the baby will be younger than that in week {week}.",
     zh: "{name}适合 {months} 个月以上的宝宝——到第 {week} 周时宝宝还没到这个月龄。",
+    pt: "{name} é um alimento de {months} meses ou mais — o bebê vai estar mais novo do que isso na semana {week}.",
   },
   "allergen-paused": {
     en: "The {allergen} group is currently paused — clear it with your pediatrician before planning it.",
     zh: "{allergen}这组过敏原目前处于暂停状态——请先与儿科医生确认，再安排到计划里。",
+    pt: "O grupo {allergen} está pausado no momento — confirme com seu pediatra antes de planejar.",
   },
   "allergen-crowding": {
     en: "{count} new allergens land in week {week} ({list}). One new allergen per week keeps reactions traceable.",
     zh: "第 {week} 周会同时引入 {count} 种新过敏原（{list}）。每周只引入一种新过敏原，出现反应时更容易追溯。",
+    pt: "{count} alérgenos novos caem na semana {week} ({list}). Um alérgeno novo por semana mantém as reações rastreáveis.",
   },
   "stage-caution": {
     en: "{name} is a high-choking-risk food — double-check the prep page before serving it this early.",
     zh: "{name}属于高窒息风险食物——这么早喂之前，请先仔细查看安全做法页面。",
+    pt: "{name} é um alimento de alto risco de engasgo — confira a página de preparo antes de servir tão cedo.",
   },
 };
 
